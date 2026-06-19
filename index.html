@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Interaktif - Bhinneka Tunggal Ika</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for professional icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0f172a;
+            color: #1e293b;
+        }
+        
+        .heading-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* 16:9 Presentation / App frame styling */
+        .mockup-frame {
+            width: 1280px;
+            height: 720px;
+            aspect-ratio: 16 / 9;
+        }
+
+        /* Responsive scaling helper */
+        @media (max-width: 1300px) {
+            .mockup-scale-wrapper {
+                transform: scale(0.9);
+                transform-origin: center center;
+            }
+        }
+        @media (max-width: 1160px) {
+            .mockup-scale-wrapper {
+                transform: scale(0.8);
+            }
+        }
+        @media (max-width: 1024px) {
+            .mockup-scale-wrapper {
+                transform: scale(0.7);
+            }
+        }
+        @media (max-width: 900px) {
+            .mockup-scale-wrapper {
+                transform: scale(0.6);
+            }
+        }
+
+        /* Custom scrollbar for left content column */
+        .left-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .left-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .left-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .left-scroll::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Smooth transition for collapsible text */
+        .collapse-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+        }
+        .collapse-content.show {
+            max-height: 1000px; /* high value for fully expanded text */
+        }
+
+        /* CSS Animation for sound wave indicator */
+        .wave-bar {
+            animation: wave 1.2s ease-in-out infinite alternate;
+        }
+        .wave-bar:nth-child(2) { animation-delay: 0.2s; }
+        .wave-bar:nth-child(3) { animation-delay: 0.4s; }
+        .wave-bar:nth-child(4) { animation-delay: 0.1s; }
+        .wave-bar:nth-child(5) { animation-delay: 0.3s; }
+
+        @keyframes wave {
+            0% { height: 4px; }
+            100% { height: 24px; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <!-- Container scaling wrapper to fit different monitor screens -->
+    <div class="mockup-scale-wrapper transition-all duration-300">
+        <!-- Main 16:9 App Mockup Frame -->
+        <div class="mockup-frame bg-slate-100 rounded-3xl shadow-2xl overflow-hidden flex flex-row border border-slate-800">
+            
+            <!-- LEFT 50% SIDE: Scrollable Content, Material, and Evaluation -->
+            <div class="w-1/2 h-full flex flex-col bg-white overflow-y-auto left-scroll relative">
+                
+                <!-- Dark Navy Blue Header -->
+                <div class="bg-gradient-to-r from-[#002060] to-[#0c317a] text-white p-6 shadow-md sticky top-0 z-10 border-b-2 border-indigo-500">
+                    <span class="bg-indigo-600/50 text-[10px] tracking-widest text-indigo-200 uppercase font-bold px-3 py-1 rounded-full border border-indigo-400/30">
+                        MEDIA PEMBELAJARAN INTERAKTIF
+                    </span>
+                    <h1 class="heading-font text-xl font-bold mt-2 leading-snug">
+                        Bhinneka Tunggal Ika
+                    </h1>
+                    <div class="flex items-center gap-2 mt-3 text-xs text-indigo-200">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>Kelas XII Fase F</span>
+                        <span class="text-indigo-400">•</span>
+                        <i class="fa-solid fa-user-tie"></i>
+                        <span class="font-medium">MEIDAWATI, S.Pd. — SMAN 1 Tanjung Palas</span>
+                    </div>
+                </div>
+
+                <!-- Internal Content Wrapper -->
+                <div class="p-6 space-y-6">
+                    
+                    <!-- Section: Tujuan Pembelajaran (Checklist Icons) -->
+                    <div class="bg-indigo-50/60 border border-indigo-100 rounded-2xl p-5">
+                        <div class="flex items-center gap-2 mb-3">
+                            <div class="w-2 h-6 bg-[#002060] rounded-full"></div>
+                            <h2 class="font-bold text-slate-800 text-sm tracking-wider uppercase">Tujuan Pembelajaran</h2>
+                        </div>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-3">
+                                <span class="bg-emerald-100 text-emerald-600 rounded-full p-1 mt-0.5 flex items-center justify-center w-5 h-5">
+                                    <i class="fa-solid fa-check text-xs"></i>
+                                </span>
+                                <p class="text-xs text-slate-600 leading-relaxed font-semibold">
+                                    Peserta didik mampu menyajikan makna <span class="text-[#002060]">Bhinneka Tunggal Ika</span> sebagai modal sosial bangsa.
+                                </p>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="bg-emerald-100 text-emerald-600 rounded-full p-1 mt-0.5 flex items-center justify-center w-5 h-5">
+                                    <i class="fa-solid fa-check text-xs"></i>
+                                </span>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    Peserta didik dapat menganalisis peran keberagaman sebagai kekuatan perekat dalam ekosistem kehidupan bernegara.
+                                </p>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="bg-emerald-100 text-emerald-600 rounded-full p-1 mt-0.5 flex items-center justify-center w-5 h-5">
+                                    <i class="fa-solid fa-check text-xs"></i>
+                                </span>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    Peserta didik memiliki kesiapan untuk merancang solusi inovatif dalam merawat toleransi sosial di era digital.
+                                </p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Section: Uraian Materi -->
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-2">
+                            <div class="w-2 h-6 bg-[#002060] rounded-full"></div>
+                            <h2 class="font-bold text-slate-800 text-sm tracking-wider uppercase">Pengantar Materi</h2>
+                        </div>
+                        
+                        <!-- Rich Card with retrieved image from googleusercontent -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+                            <div class="relative h-44 overflow-hidden bg-slate-900 flex items-center justify-center">
+                                <img src="http://googleusercontent.com/image_collection/image_retrieval/13756222784538866267" 
+                                     alt="Garuda Pancasila Emas Lambang Negara 3D" 
+                                     class="w-full h-full object-cover opacity-90 transition-transform duration-500 hover:scale-105"
+                                     onerror="this.src='https://placehold.co/600x300/0f172a/ffffff?text=Garuda+Pancasila+3D'">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent flex items-end p-4">
+                                    <div>
+                                        <p class="text-[10px] text-indigo-300 font-bold uppercase tracking-widest">Lambang Negara RI</p>
+                                        <h3 class="text-white font-bold text-sm leading-tight mt-0.5">Semboyan Perekat Persatuan Nusantara</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Snippet of Text -->
+                            <div class="p-4 space-y-3">
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    Semboyan <span class="font-bold text-[#002060]">Bhinneka Tunggal Ika</span> bukan sekadar simbol pasif yang bertengger di kaki burung Garuda. Di era kontemporer, semboyan ini berfungsi sebagai pilar penting yang membentuk <strong class="text-indigo-600">modal sosial (social capital)</strong>. Modal sosial memuat unsur penting berupa rasa saling percaya (trust), norma timbal balik, gotong-royong, serta jaringan kerja sama antar-elemen bangsa.
+                                </p>
+                                
+                                <!-- Collapsible Detail Container -->
+                                <div id="materi-collapse" class="collapse-content space-y-3">
+                                    <p class="text-xs text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                                        Sebagai modal sosial, keberagaman di Indonesia tidak dipandang sebagai pemisah, melainkan sebagai sumber daya dan kreativitas kolektif yang tak ternilai harganya. Ketika kepercayaan sosial antar-umat beragama, suku, dan golongan kuat, maka pembangunan nasional akan berjalan lebih lancar tanpa ada hambatan konflik horizontal.
+                                    </p>
+                                    <p class="text-xs text-slate-600 leading-relaxed">
+                                        Fase F mengarahkan kita untuk mengontekstualisasikan makna ini ke dalam tantangan masyarakat modern: menangkal ujaran kebencian di jagat maya, membangun ruang diskusi inklusif, dan menyatukan energi gotong royong digital demi kesejahteraan bersama.
+                                    </p>
+                                </div>
+                                
+                                <!-- Toggle Expand Button -->
+                                <button onclick="toggleMateri()" id="btn-toggle" class="flex items-center gap-2 text-xs font-semibold text-indigo-600 hover:text-indigo-800 transition-colors py-1.5 focus:outline-none">
+                                    <span>Baca Selengkapnya</span>
+                                    <i class="fa-solid fa-chevron-down transition-transform duration-300" id="toggle-icon"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section: Evaluasi Interaktif (10 MC Questions) -->
+                    <div class="space-y-4 pt-4 border-t border-slate-100">
+                        <div class="flex items-center gap-2">
+                            <div class="w-2 h-6 bg-[#002060] rounded-full"></div>
+                            <h2 class="font-bold text-slate-800 text-sm tracking-wider uppercase">Evaluasi Kompetensi (Interactive Quiz)</h2>
+                        </div>
+                        <p class="text-[11px] text-slate-500 italic">Pilihlah satu jawaban yang paling tepat dari opsi A-E di bawah ini.</p>
+                        
+                        <!-- Quiz Form Wrapper -->
+                        <div class="space-y-6" id="quiz-container">
+                            
+                            <!-- Question 1 -->
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/80 question-card" data-correct="B">
+                                <span class="bg-indigo-100 text-[#002060] font-bold text-[10px] px-2 py-0.5 rounded-full">SOAL 1</span>
+                                <p class="text-xs font-semibold text-slate-800 mt-2">Semboyan Bhinneka Tunggal Ika yang tertulis pada lambang negara Garuda Pancasila memiliki makna dasar...</p>
+                                <div class="mt-3 space-y-2 text-xs">
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q1" value="A" class="accent-indigo-600 w-4 h-4">
+                                        <span>A. Persatuan dalam keberagaman suku bangsa saja</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q1" value="B" class="accent-indigo-600 w-4 h-4">
+                                        <span>B. Berbeda-beda tetapi tetap satu jua sebagai satu bangsa</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q1" value="C" class="accent-indigo-600 w-4 h-4">
+                                        <span>C. Penyeragaman kebudayaan daerah menjadi budaya nasional</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q1" value="D" class="accent-indigo-600 w-4 h-4">
+                                        <span>D. Dominasi kelompok mayoritas terhadap minoritas</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q1" value="E" class="accent-indigo-600 w-4 h-4">
+                                        <span>E. Pemisahan kelompok berdasarkan adat istiadat</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Question 2 -->
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/80 question-card" data-correct="C">
+                                <span class="bg-indigo-100 text-[#002060] font-bold text-[10px] px-2 py-0.5 rounded-full">SOAL 2</span>
+                                <p class="text-xs font-semibold text-slate-800 mt-2">Konsep "modal sosial" (social capital) dalam konteks Bhinneka Tunggal Ika merujuk pada...</p>
+                                <div class="mt-3 space-y-2 text-xs">
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q2" value="A" class="accent-indigo-600 w-4 h-4">
+                                        <span>A. Jumlah investasi asing yang masuk ke Indonesia</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q2" value="B" class="accent-indigo-600 w-4 h-4">
+                                        <span>B. Kekayaan alam melimpah yang dimiliki bangsa</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q2" value="C" class="accent-indigo-600 w-4 h-4">
+                                        <span>C. Jaringan hubungan, rasa saling percaya, dan gotong royong antarwarga</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q2" value="D" class="accent-indigo-600 w-4 h-4">
+                                        <span>D. Anggaran pendapatan negara untuk pembangunan daerah</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q2" value="E" class="accent-indigo-600 w-4 h-4">
+                                        <span>E. Persediaan cadangan devisa negara</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Question 3 -->
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/80 question-card" data-correct="B">
+                                <span class="bg-indigo-100 text-[#002060] font-bold text-[10px] px-2 py-0.5 rounded-full">SOAL 3</span>
+                                <p class="text-xs font-semibold text-slate-800 mt-2">Tindakan manakah yang merupakan perwujudan gotong royong sebagai modal sosial dalam kemajemukan?</p>
+                                <div class="mt-3 space-y-2 text-xs">
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q3" value="A" class="accent-indigo-600 w-4 h-4">
+                                        <span>A. Melakukan transaksi komersial antarpulau demi untung sepihak</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q3" value="B" class="accent-indigo-600 w-4 h-4">
+                                        <span>B. Membantu sesama warga tanpa membeda-bedakan keyakinan & suku</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q3" value="C" class="accent-indigo-600 w-4 h-4">
+                                        <span>C. Membangun fasilitas ibadah khusus untuk internal kelompoknya</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q3" value="D" class="accent-indigo-600 w-4 h-4">
+                                        <span>D. Menyelenggarakan pementasan seni tradisi tertutup untuk publik</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q3" value="E" class="accent-indigo-600 w-4 h-4">
+                                        <span>E. Membatasi penggalangan dana kemanusiaan untuk sesama suku</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Question 4 -->
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/80 question-card" data-correct="C">
+                                <span class="bg-indigo-100 text-[#002060] font-bold text-[10px] px-2 py-0.5 rounded-full">SOAL 4</span>
+                                <p class="text-xs font-semibold text-slate-800 mt-2">Toleransi antarumat beragama di Indonesia dapat menjadi kekuatan modal sosial apabila...</p>
+                                <div class="mt-3 space-y-2 text-xs">
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q4" value="A" class="accent-indigo-600 w-4 h-4">
+                                        <span>A. Tiap umat membatasi jalinan komunikasi eksternal</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q4" value="B" class="accent-indigo-600 w-4 h-4">
+                                        <span>B. Negara mewajibkan satu agama resmi yang mengikat semua individu</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q4" value="C" class="accent-indigo-600 w-4 h-4">
+                                        <span>C. Terjalin rasa saling menghormati dan kolaborasi dalam kemanusiaan</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q4" value="D" class="accent-indigo-600 w-4 h-4">
+                                        <span>D. Seluruh perbedaan dogma ditiadakan secara represif</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q4" value="E" class="accent-indigo-600 w-4 h-4">
+                                        <span>E. Debat keagamaan digaungkan tanpa etika di ranah umum</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Question 5 -->
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/80 question-card" data-correct="C">
+                                <span class="bg-indigo-100 text-[#002060] font-bold text-[10px] px-2 py-0.5 rounded-full">SOAL 5</span>
+                                <p class="text-xs font-semibold text-slate-800 mt-2">Apa tantangan paling nyata bagi kohesi sosial Indonesia di era perkembangan digital saat ini?</p>
+                                <div class="mt-3 space-y-2 text-xs">
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q5" value="A" class="accent-indigo-600 w-4 h-4">
+                                        <span>A. Terbatasnya jalur perhubungan dan transportasi fisik</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q5" value="B" class="accent-indigo-600 w-4 h-4">
+                                        <span>B. Minimnya minat penduduk lokal menggunakan gawai digital</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q5" value="C" class="accent-indigo-600 w-4 h-4">
+                                        <span>C. Maraknya paparan hoaks dan hasutan SARA di jejaring sosial</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q5" value="D" class="accent-indigo-600 w-4 h-4">
+                                        <span>D. Kurangnya buku teks manual bermateri sejarah kebangsaan</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q5" value="E" class="accent-indigo-600 w-4 h-4">
+                                        <span>E. Mahalnya aksesibilitas pendidikan untuk penduduk pedesaan</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Question 6 -->
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/80 question-card" data-correct="B">
+                                <span class="bg-indigo-100 text-[#002060] font-bold text-[10px] px-2 py-0.5 rounded-full">SOAL 6</span>
+                                <p class="text-xs font-semibold text-slate-800 mt-2">Manakah tindakan berikut yang mencerminkan upaya siswa menyajikan Bhinneka Tunggal Ika sebagai modal sosial di sekolah?</p>
+                                <div class="mt-3 space-y-2 text-xs">
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q6" value="A" class="accent-indigo-600 w-4 h-4">
+                                        <span>A. Memilih kepengurusan OSIS hanya berdasarkan kedaerahan</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q6" value="B" class="accent-indigo-600 w-4 h-4">
+                                        <span>B. Membuka forum belajar inklusif bagi semua rekan tanpa sekat</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q6" value="C" class="accent-indigo-600 w-4 h-4">
+                                        <span>C. Bergabung di komunitas hobi yang beranggotakan teman dekat saja</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q6" value="D" class="accent-indigo-600 w-4 h-4">
+                                        <span>D. Berpura-pura tidak mendengar dialek teman yang berbeda pulau</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q6" value="E" class="accent-indigo-600 w-4 h-4">
+                                        <span>E. Mengajukan protes jika dikelompokkan dengan siswa di luar seleranya</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Question 7 -->
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/80 question-card" data-correct="D">
+                                <span class="bg-indigo-100 text-[#002060] font-bold text-[10px] px-2 py-0.5 rounded-full">SOAL 7</span>
+                                <p class="text-xs font-semibold text-slate-800 mt-2">Mpu Tantular pertama kali merumuskan frasa "Bhinneka Tunggal Ika" dalam Kitab Sutasoma pada masa kejayaan Kerajaan...</p>
+                                <div class="mt-3 space-y-2 text-xs">
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q7" value="A" class="accent-indigo-600 w-4 h-4">
+                                        <span>A. Sriwijaya</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q7" value="B" class="accent-indigo-600 w-4 h-4">
+                                        <span>B. Kutai Kartanegara</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q7" value="C" class="accent-indigo-600 w-4 h-4">
+                                        <span>C. Pajajaran</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q7" value="D" class="accent-indigo-600 w-4 h-4">
+                                        <span>D. Majapahit</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q7" value="E" class="accent-indigo-600 w-4 h-4">
+                                        <span>E. Samudera Pasai</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Question 8 -->
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/80 question-card" data-correct="B">
+                                <span class="bg-indigo-100 text-[#002060] font-bold text-[10px] px-2 py-0.5 rounded-full">SOAL 8</span>
+                                <p class="text-xs font-semibold text-slate-800 mt-2">Rasa saling percaya (trust) dalam kerangka kemajemukan sosial menjadi hal esensial karena berfungsi untuk...</p>
+                                <div class="mt-3 space-y-2 text-xs">
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q8" value="A" class="accent-indigo-600 w-4 h-4">
+                                        <span>A. Mencegah lahirnya pemikiran kritis masyarakat sipil</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q8" value="B" class="accent-indigo-600 w-4 h-4">
+                                        <span>B. Menyediakan jembatan kerja sama yang kokoh demi akselerasi tujuan bersama</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q8" value="C" class="accent-indigo-600 w-4 h-4">
+                                        <span>C. Memaksa masyarakat patuh mutlak kepada putusan adat ketua</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q8" value="D" class="accent-indigo-600 w-4 h-4">
+                                        <span>D. Menangkal secara ketat intervensi teknologi modern global</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q8" value="E" class="accent-indigo-600 w-4 h-4">
+                                        <span>E. Meratakan nominal kesejahteraan dan harta tiap keluarga</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Question 9 -->
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/80 question-card" data-correct="C">
+                                <span class="bg-indigo-100 text-[#002060] font-bold text-[10px] px-2 py-0.5 rounded-full">SOAL 9</span>
+                                <p class="text-xs font-semibold text-slate-800 mt-2">Dalam tata kelola kebinekaan bangsa, Pancasila menempatkan posisinya sebagai...</p>
+                                <div class="mt-3 space-y-2 text-xs">
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q9" value="A" class="accent-indigo-600 w-4 h-4">
+                                        <span>A. Arsip dokumen kuno yang tidak perlu diubah atau diganggu gugat</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q9" value="B" class="accent-indigo-600 w-4 h-4">
+                                        <span>B. Prosedur formal yang sekadar dibaca saat pelaksanaan upacara resmi</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q9" value="C" class="accent-indigo-600 w-4 h-4">
+                                        <span>C. Meja statis tempat bersatu sekaligus penuntun dinamis yang menggerakkan perjuangan</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q9" value="D" class="accent-indigo-600 w-4 h-4">
+                                        <span>D. Doktrin kaku untuk membatasi kedaulatan pemerintah daerah</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q9" value="E" class="accent-indigo-600 w-4 h-4">
+                                        <span>E. Aturan tertulis yang mengikis kebebasan berpendapat warga negara</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Question 10 -->
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/80 question-card" data-correct="B">
+                                <span class="bg-indigo-100 text-[#002060] font-bold text-[10px] px-2 py-0.5 rounded-full">SOAL 10</span>
+                                <p class="text-xs font-semibold text-slate-800 mt-2">Mengapa sikap etnosentrisme radikal berisiko melemahkan kesaktian Bhinneka Tunggal Ika?</p>
+                                <div class="mt-3 space-y-2 text-xs">
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q10" value="A" class="accent-indigo-600 w-4 h-4">
+                                        <span>A. Memicu kecintaan yang sangat membara bagi negara kesatuan Indonesia</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q10" value="B" class="accent-indigo-600 w-4 h-4">
+                                        <span>B. Menilai budaya sendiri mutlak paling luhur seraya memandang hina budaya lain</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q10" value="C" class="accent-indigo-600 w-4 h-4">
+                                        <span>C. Mengedepankan hak istimewa kalangan marginal dalam proyek pembangunan</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q10" value="D" class="accent-indigo-600 w-4 h-4">
+                                        <span>D. Menggalang kemitraan pariwisata antarwilayah Nusantara</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-2 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100/60 transition-all">
+                                        <input type="radio" name="q10" value="E" class="accent-indigo-600 w-4 h-4">
+                                        <span>E. Mempersempit ketimpangan sosial berlatar kesenjangan geografi</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Quiz Action and Results Bar -->
+                        <div class="pt-4 sticky bottom-0 bg-white/95 backdrop-blur-sm py-4 border-t border-slate-100 flex flex-col gap-3">
+                            <button onclick="checkAnswers()" class="w-full bg-[#002060] hover:bg-indigo-900 text-white font-bold text-xs py-3 rounded-xl transition-all duration-300 shadow-md flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-square-poll-vertical"></i>
+                                <span>CEK JAWABAN</span>
+                            </button>
+                            
+                            <!-- Score Display Card -->
+                            <div id="score-card" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-4 flex items-center justify-between transition-all duration-300">
+                                <div>
+                                    <p class="text-xs font-semibold text-emerald-800">Evaluasi Selesai!</p>
+                                    <p class="text-[10px] text-emerald-600" id="score-text">Anda menjawab benar 0 dari 10 pertanyaan.</p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs text-slate-500 font-medium">SKOR:</span>
+                                    <span id="score-num" class="text-2xl font-black text-emerald-600 heading-font">0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- RIGHT 50% SIDE: Fixed-height Dashboard Simulation (Assemblr EDU 3D and TTS Sound System) -->
+            <div class="w-1/2 h-full bg-slate-950 text-white flex flex-col p-6 justify-between border-l border-slate-800">
+                
+                <!-- Section Header -->
+                <div>
+                    <div class="flex items-center justify-between">
+                        <span class="bg-indigo-500/10 text-indigo-400 text-[10px] tracking-widest uppercase font-extrabold px-3 py-1 rounded-md border border-indigo-500/20">
+                            Dashboard Simulasi
+                        </span>
+                        <span class="text-[10px] text-slate-400 font-medium">
+                            <i class="fa-solid fa-cube text-indigo-400"></i> Mode 3D / AR Aktif
+                        </span>
+                    </div>
+                    <h2 class="heading-font text-base font-bold mt-2 text-slate-100 leading-snug">
+                        Makna Bhinneka Tunggal Ika sebagai modal sosial. Simulasi gambar 3D/AR
+                    </h2>
+                    <p class="text-[11px] text-slate-400 mt-1">Interaksi visual termodern menggunakan model imersif di kelas Pendidikan Pancasila.</p>
+                </div>
+
+                <!-- 3D Embedded IFrame Container -->
+                <div class="my-3 space-y-2">
+                    <div class="bg-slate-900 border border-slate-800 rounded-xl p-2 relative shadow-inner">
+                        <span class="absolute top-4 left-4 bg-slate-950/80 backdrop-blur-sm text-[9px] text-indigo-300 px-2 py-0.5 rounded-full font-bold border border-indigo-500/30">
+                            <i class="fa-solid fa-arrows-spin animate-spin text-[8px] mr-1"></i> Interactive Frame
+                        </span>
+                        
+                        <!-- Embed iFrame Assemblr EDU -->
+                        <iframe src="https://viewer.assemblrworld.com/Embed/-gcoX34xmk9h9xkGfSwP" 
+                                allow="camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen" 
+                                allowFullScreen 
+                                class="w-full h-[300px] rounded-lg border border-slate-800 bg-slate-950">
+                        </iframe>
+                    </div>
+                    
+                    <div class="flex items-center gap-2 justify-center text-[10px] text-slate-400">
+                        <i class="fa-solid fa-circle-info text-indigo-400"></i>
+                        <span>Tempel kode iFrame di sini &bull; Putar 360° menggunakan jari/mouse Anda.</span>
+                    </div>
+                </div>
+
+                <!-- Sound Narration Section (Fulfills: "ada suaranya") -->
+                <div class="bg-slate-900/80 border border-slate-800/80 rounded-xl p-4 flex flex-col gap-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-volume-high text-indigo-400 text-sm"></i>
+                            <span class="text-xs font-semibold text-slate-200">Narasi Audio Penjelasan</span>
+                        </div>
+                        
+                        <!-- Visual Waveform (Activated when sound is playing) -->
+                        <div id="audio-wave" class="flex items-end gap-0.5 h-6 opacity-40">
+                            <div class="w-1 bg-indigo-400 wave-bar"></div>
+                            <div class="w-1 bg-indigo-500 wave-bar"></div>
+                            <div class="w-1 bg-indigo-600 wave-bar animate-none h-1"></div>
+                            <div class="w-1 bg-indigo-500 wave-bar"></div>
+                            <div class="w-1 bg-indigo-400 wave-bar"></div>
+                        </div>
+                    </div>
+                    
+                    <p class="text-[11px] text-slate-400 leading-relaxed italic">
+                        "Bhinneka Tunggal Ika bukan sekadar semboyan pasif, melainkan modal sosial bangsa. Melalui persatuan dalam keberagaman, tercipta rasa saling percaya, toleransi, dan gotong royong yang menjadi bahan bakar pembangunan nasional kita."
+                    </p>
+
+                    <!-- Control Panel For TTS -->
+                    <div class="flex items-center justify-between border-t border-slate-800 pt-3">
+                        <div class="flex gap-2">
+                            <button onclick="playTTS()" id="btn-play-voice" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-[10px] px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-all">
+                                <i class="fa-solid fa-play"></i> <span>Putar Suara</span>
+                            </button>
+                            <button onclick="stopTTS()" id="btn-stop-voice" class="bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-[10px] px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-all">
+                                <i class="fa-solid fa-stop"></i> <span>Hentikan</span>
+                            </button>
+                        </div>
+                        <span id="speech-status" class="text-[9px] text-slate-500 font-medium">Ready to read</span>
+                    </div>
+                </div>
+
+                <!-- Footer / Credits Block -->
+                <div class="flex justify-between items-center text-[10px] text-slate-500 border-t border-slate-900 pt-3 mt-1">
+                    <span>Fase F &bull; Bhinneka Tunggal Ika</span>
+                    <span>SMAN 1 Tanjung Palas &copy; 2026</span>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Scripts for dynamic behaviors -->
+    <script>
+        // Collapsible Materi Section toggle
+        function toggleMateri() {
+            const content = document.getElementById('materi-collapse');
+            const icon = document.getElementById('toggle-icon');
+            const btnText = document.querySelector('#btn-toggle span');
+            
+            if (content.classList.contains('show')) {
+                content.classList.remove('show');
+                icon.style.transform = 'rotate(0deg)';
+                btnText.innerText = 'Baca Selengkapnya';
+            } else {
+                content.classList.add('show');
+                icon.style.transform = 'rotate(180deg)';
+                btnText.innerText = 'Tutup Detail';
+            }
+        }
+
+        // Quiz Correction Script
+        function checkAnswers() {
+            const cards = document.querySelectorAll('.question-card');
+            let score = 0;
+            let answeredCount = 0;
+
+            cards.forEach((card, index) => {
+                const correctAnswer = card.getAttribute('data-correct');
+                const selectedOption = card.querySelector(`input[name="q${index + 1}"]:checked`);
+                
+                // Reset styling
+                const labels = card.querySelectorAll('label');
+                labels.forEach(label => {
+                    label.classList.remove('bg-emerald-50', 'border-emerald-300', 'text-emerald-800', 'bg-rose-50', 'border-rose-300', 'text-rose-800');
+                    label.classList.add('bg-white', 'border-slate-200');
+                });
+
+                if (selectedOption) {
+                    answeredCount++;
+                    const selectedVal = selectedOption.value;
+                    
+                    // Highlight labels based on correctness
+                    labels.forEach(label => {
+                        const optionInput = label.querySelector('input');
+                        if (optionInput.value === correctAnswer) {
+                            // Show correct answer in green
+                            label.classList.remove('bg-white', 'border-slate-200');
+                            label.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-800');
+                        }
+                        if (selectedVal !== correctAnswer && optionInput.value === selectedVal) {
+                            // Show incorrect user choice in red
+                            label.classList.remove('bg-white', 'border-slate-200');
+                            label.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-800');
+                        }
+                    });
+
+                    if (selectedVal === correctAnswer) {
+                        score++;
+                    }
+                } else {
+                    // Highlight the correct one anyway even if not answered
+                    labels.forEach(label => {
+                        const optionInput = label.querySelector('input');
+                        if (optionInput.value === correctAnswer) {
+                            label.classList.remove('bg-white', 'border-slate-200');
+                            label.classList.add('bg-emerald-10/40', 'border-emerald-300', 'text-emerald-800');
+                        }
+                    });
+                }
+            });
+
+            // Display Results
+            const scoreCard = document.getElementById('score-card');
+            const scoreText = document.getElementById('score-text');
+            const scoreNum = document.getElementById('score-num');
+            
+            scoreCard.classList.remove('hidden');
+            scoreNum.innerText = score * 10;
+            scoreText.innerText = `Anda menjawab benar ${score} dari 10 pertanyaan (${answeredCount} terjawab).`;
+            
+            // Auto scroll down to score card inside left pane
+            scoreCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Web Speech API Voice Narrator System ("Ada Suaranya")
+        let speechSynth = window.speechSynthesis;
+        let speechUtterance = null;
+
+        function playTTS() {
+            // Text to synthesize in Indonesian
+            const speechText = "Bhinneka Tunggal Ika bukan sekadar semboyan pasif, melainkan modal sosial bangsa. Melalui persatuan dalam keberagaman, tercipta rasa saling percaya, toleransi, dan gotong royong yang menjadi bahan bakar pembangunan nasional kita.";
+            const statusLabel = document.getElementById('speech-status');
+            const wave = document.getElementById('audio-wave');
+
+            if (!speechSynth) {
+                statusLabel.innerText = "Error: Browser tidak mendukung suara!";
+                return;
+            }
+
+            // Stop any ongoing voice
+            speechSynth.cancel();
+
+            speechUtterance = new SpeechSynthesisUtterance(speechText);
+            speechUtterance.lang = "id-ID"; // Set voice to Indonesian
+            speechUtterance.rate = 0.95; // Natural tempo
+
+            // Animation and status state tracking
+            speechUtterance.onstart = () => {
+                statusLabel.innerText = "Playing audio narration...";
+                wave.classList.remove('opacity-40');
+                const bars = wave.querySelectorAll('.wave-bar');
+                bars.forEach(bar => bar.classList.remove('animate-none'));
+            };
+
+            speechUtterance.onend = () => {
+                resetVoiceUI();
+            };
+
+            speechUtterance.onerror = (e) => {
+                console.error(e);
+                resetVoiceUI();
+            };
+
+            speechSynth.speak(speechUtterance);
+        }
+
+        function stopTTS() {
+            if (speechSynth) {
+                speechSynth.cancel();
+                resetVoiceUI();
+            }
+        }
+
+        function resetVoiceUI() {
+            const statusLabel = document.getElementById('speech-status');
+            const wave = document.getElementById('audio-wave');
+            statusLabel.innerText = "Ready to read";
+            wave.classList.add('opacity-40');
+            const bars = wave.querySelectorAll('.wave-bar');
+            bars.forEach((bar, index) => {
+                if (index === 2) bar.classList.add('animate-none');
+            });
+        }
+    </script>
+</body>
+</html>
